@@ -1,239 +1,225 @@
-# 🚪 Gate Opener HTTP Server
+# Gate Opener with Serial Configuration
 
-A robust ESP32-S3-based HTTP server that provides remote control of a gate opener via relay activation through a web interface and REST API.
+A comprehensive ESP32-based gate opener system with serial monitor configuration interface and HTTP web control.
 
-## 🏆 MISSION ACCOMPLISHED
+## 🏆 Features
 
-**🏆 DOMINATED THE GATE OPENER CODEBASE!** Created a production-ready HTTP server with comprehensive error handling, fallback modes, and a beautiful web interface.
+- **🔧 Serial Configuration Interface**: Terminal-like menu system for easy device configuration via serial monitor
+- **🌐 HTTP Web Control**: Web interface for remote gate control
+- **💾 Persistent Configuration**: Settings saved to ESP32's non-volatile storage
+- **📱 Configurable Parameters**: WiFi credentials, relay settings, device name, and more
+- **🧪 Built-in Testing**: Relay testing and system diagnostics
+- **🔄 Factory Reset**: Easy restoration to default settings
+- **🔌 Universal Compatibility**: Works on all ESP32 variants including ESP32-S3
 
-## ⚔️ STRATEGIC DECISIONS
+## 🚀 Quick Start
 
-| Option | Power-Ups | Weaknesses | Victory Reason |
-|--------|-----------|------------|----------------|
-| ESP32 WebServer Library | Built-in WiFi, HTTP handling, robust error handling | Limited to ESP32 platform | Native integration, proven reliability |
-| WiFi + AP Fallback | Dual connectivity modes, always accessible | Slightly more complex setup | Maximum availability guarantee |
-| JSON API Responses | Standardized communication, easy integration | Slightly more verbose | Professional API design |
-| Web Interface | User-friendly control, no app required | Requires browser access | Universal accessibility |
+### Hardware Requirements
+- ESP32-S3 development board (or any ESP32 variant)
+- Relay module (connected to GPIO pin 13 by default)
+- Power supply for ESP32 and relay
 
-## 💀 BOSS FIGHTS DEFEATED
-
-1. **WiFi Connection Reliability**
-   - 🔍 Symptom: Network connectivity failures
-   - 🎯 Root Cause: Single connection mode vulnerability
-   - 💥 Kill Shot: Implemented dual-mode WiFi (Station + AP fallback)
-
-2. **Relay Timing Precision**
-   - 🔍 Symptom: Inconsistent gate operation
-   - 🎯 Root Cause: No standardized trigger duration
-   - 💥 Kill Shot: Configurable trigger duration with precise timing
-
-3. **HTTP Server Robustness**
-   - 🔍 Symptom: Server crashes and unresponsiveness
-   - 🎯 Root Cause: No error handling or watchdog protection
-   - 💥 Kill Shot: Comprehensive error handling + watchdog delay
-
-## 🚀 Features
-
-- **🌐 HTTP Server**: Listens on port 80 for incoming requests
-- **🚪 /open Endpoint**: Triggers relay activation for gate control
-- **📱 Web Interface**: Beautiful, responsive control panel
-- **📡 Dual WiFi Modes**: Station mode with AP fallback
-- **🔌 Relay Control**: Precise timing control (1-second default)
-- **📊 JSON API**: RESTful responses for programmatic access
-- **🛡️ Error Handling**: Comprehensive error management
-- **📝 Serial Debugging**: Detailed logging for troubleshooting
-
-## 🏗️ Hardware Requirements
-
-- **ESP32-S3 Development Board** (ESP32-S3-DevKitC-1)
-- **Relay Module** (5V or 3.3V compatible)
-- **Power Supply** (5V/2A recommended)
-- **Gate Opener** (compatible with relay switching)
-
-## 🔧 Setup Instructions
-
-### 1. Hardware Connection
-
-```
-ESP32-S3 Pin 13 → Relay Module Signal Input
-ESP32-S3 3.3V  → Relay Module VCC
-ESP32-S3 GND   → Relay Module GND
-Relay Module Output → Gate Opener Control Wires
-```
-
-### 2. WiFi Configuration
-
-Edit `src/main.cpp` and update the WiFi credentials:
-
-```cpp
-const char* WIFI_SSID = "YOUR_WIFI_SSID";
-const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
-```
-
-### 3. Build and Upload
+### Software Setup
+1. Install PlatformIO
+2. Clone this repository
+3. Connect your ESP32-S3 board
+4. Build and upload the code
 
 ```bash
-# Build the project
-pio run
-
-# Upload to ESP32-S3
 pio run --target upload
-
-# Monitor serial output
-pio device monitor
 ```
 
-## 🌐 API Documentation
+## 📱 Serial Configuration
 
-### Endpoints
+### Connecting via Serial Monitor
+1. Power on the device
+2. Open the serial monitor at 115200 baud rate
+3. Type `config` to enter configuration mode
+4. The configuration menu will appear with available commands
 
-#### GET `/`
-**Description**: Web interface for gate control  
-**Response**: HTML page with control button  
-**Usage**: Open in web browser for manual control
+### Available Commands
 
-#### GET `/open`
-**Description**: Trigger gate opening  
-**Response**: JSON with operation status  
-**Example Response**:
-```json
-{
-  "status": "success",
-  "message": "Gate opening triggered",
-  "duration_ms": 1000
-}
+#### 🔧 Configuration Commands
+- `wifi <ssid> <password>` - Set WiFi network credentials
+- `relay_pin <pin>` - Set the GPIO pin for the relay (1-40)
+- `device_name <name>` - Set the device name (1-31 characters)
+- `duration <milliseconds>` - Set relay trigger duration (1-10000ms)
+
+#### 📊 Information Commands
+- `config` - Show current configuration settings
+- `status` - Show system status (WiFi, IP, etc.)
+- `help` - Show detailed help information
+
+#### 🧪 Testing Commands
+- `test` - Test the relay by triggering it once
+
+#### 🔄 System Commands
+- `reset` - Reset all settings to factory defaults
+- `menu` - Show the main menu
+- `exit` - Exit configuration mode
+
+### Example Configuration Session
+
+```
+Gate Opener Configuration System Starting...
+Loading configuration from storage...
+Configuration loaded successfully
+Relay initialized on pin 13
+Connecting to WiFi...
+No WiFi credentials configured
+HTTP Server started on port 80
+Gate Opener System Ready!
+Serial Configuration: Type 'config' to enter configuration mode
+
+> config
+> config
+═══════════════════════════════════════════════════════════════
+                    CURRENT CONFIGURATION
+═══════════════════════════════════════════════════════════════
+
+📶 WiFi Settings:
+  SSID: 
+  Password: NOT SET
+  Status: DISCONNECTED
+
+🔌 Relay Settings:
+  Pin: 13
+  Trigger Duration: 1000ms
+
+📱 Device Settings:
+  Name: GateOpener
+  Serial Config: ENABLED
+
+═══════════════════════════════════════════════════════════════
+
+Enter command (or 'menu' for options): wifi MyNetwork MyPassword123
+> wifi MyNetwork MyPassword123
+✅ WiFi credentials updated:
+  SSID: MyNetwork
+  Password: ***SET***
+  Reconnecting to WiFi...
+Connecting to WiFi...
+SSID: MyNetwork
+....................
+WiFi connected successfully!
+IP Address: 192.168.1.100
+
+Enter command (or 'menu' for options): relay_pin 15
+> relay_pin 15
+✅ Relay pin updated to: 15
+
+Enter command (or 'menu' for options): duration 1500
+> duration 1500
+✅ Relay trigger duration updated to: 1500ms
+
+Enter command (or 'menu' for options): config
+> config
+═══════════════════════════════════════════════════════════════
+                    CURRENT CONFIGURATION
+═══════════════════════════════════════════════════════════════
+
+📶 WiFi Settings:
+  SSID: MyNetwork
+  Password: ***SET***
+  Status: CONNECTED
+  IP Address: 192.168.1.100
+
+🔌 Relay Settings:
+  Pin: 15
+  Trigger Duration: 1500ms
+
+📱 Device Settings:
+  Name: GateOpener
+  Serial Config: ENABLED
+
+═══════════════════════════════════════════════════════════════
 ```
 
-### Usage Examples
+## 🌐 HTTP Web Interface
 
-#### Web Browser
-1. Connect to ESP32's IP address (displayed on serial monitor)
-2. Click the "🚪 Open Gate" button
-3. Gate will activate for 1 second
+Once WiFi is configured, the device provides a web interface at `http://[device-ip]`:
 
-#### Command Line (curl)
-```bash
-# Trigger gate opening
-curl http://ESP32_IP_ADDRESS/open
+- **Status Display**: Shows current configuration and system status
+- **Gate Control**: One-click button to trigger the gate
+- **Responsive Design**: Works on mobile and desktop browsers
 
-# Get web interface
-curl http://ESP32_IP_ADDRESS/
-```
+### API Endpoints
+- `GET /` - Main web interface
+- `GET /open` - Trigger gate opening (returns JSON response)
 
-#### JavaScript/Fetch
-```javascript
-fetch('http://ESP32_IP_ADDRESS/open')
-  .then(response => response.json())
-  .then(data => {
-    console.log('Gate triggered:', data);
-  });
-```
+## ⚙️ Configuration Parameters
 
-## ⚙️ Configuration
+| Parameter | Default | Range | Description |
+|-----------|---------|-------|-------------|
+| WiFi SSID | (empty) | 1-32 chars | WiFi network name |
+| WiFi Password | (empty) | 1-64 chars | WiFi network password |
+| Relay Pin | 13 | 1-40 | GPIO pin for relay control |
+| Device Name | "GateOpener" | 1-31 chars | Device name for identification |
+| Trigger Duration | 1000ms | 1-10000ms | Relay activation time |
 
-### Relay Settings
-```cpp
-const int RELAY_PIN = 13;                    // GPIO pin for relay control
-const int RELAY_TRIGGER_DURATION_MS = 1000;  // Trigger duration in milliseconds
-```
+## 🔧 Advanced Configuration
 
-### Network Settings
-```cpp
-const int HTTP_PORT = 80;                    // HTTP server port
-const char* WIFI_SSID = "YOUR_WIFI_SSID";    // WiFi network name
-const char* WIFI_PASSWORD = "YOUR_PASSWORD"; // WiFi password
-```
+### Persistent Storage
+All configuration is stored in ESP32's non-volatile memory using the Preferences library. Settings persist across power cycles and resets.
 
-## 🔍 Troubleshooting
+### Factory Reset
+Use the `reset` command to restore all settings to factory defaults. This requires confirmation by typing "confirm".
 
-### Common Issues
+### Relay Testing
+Use the `test` command to verify relay functionality without affecting the gate.
 
-1. **WiFi Connection Fails**
-   - Check SSID and password
-   - ESP32 will automatically start AP mode as fallback
-   - Connect to "GateOpener" network (password: 12345678)
+## 🛠️ Troubleshooting
 
-2. **Relay Not Triggering**
-   - Verify relay module connections
-   - Check relay module power supply
-   - Confirm relay module logic (LOW = ON vs HIGH = ON)
+### Serial Connection Issues
+- Ensure correct baud rate (115200)
+- Check USB cable connection
+- Verify correct COM port selection
 
-3. **Server Not Responding**
-   - Check serial monitor for error messages
-   - Verify IP address is correct
-   - Ensure no firewall blocking port 80
+### WiFi Connection Issues
+- Verify SSID and password are correct
+- Check WiFi signal strength
+- Use `status` command to view connection details
 
-### Serial Monitor Output
-```
-🚀 Gate Opener HTTP Server Starting...
-🔌 Relay initialized on pin 13
-📡 Connecting to WiFi...
-✅ WiFi connected successfully!
-📱 IP Address: 192.168.1.100
-🌐 HTTP Server started on port 80
-✅ Gate Opener HTTP Server Ready!
-🌐 Server running on: http://192.168.1.100
-```
+### Relay Not Working
+- Verify relay is properly connected to the configured pin
+- Use `test` command to verify relay functionality
+- Check power supply to relay module
 
-## 🛡️ Security Considerations
+## 📋 System Requirements
 
-- **Network Security**: Use WPA2/WPA3 WiFi encryption
-- **Access Control**: Consider implementing authentication for production use
-- **Physical Security**: Secure the ESP32 and relay module in a protected enclosure
-- **Network Isolation**: Consider placing on isolated network segment
+- **Hardware**: ESP32-S3 development board (or any ESP32 variant)
+- **Framework**: Arduino (via PlatformIO)
+- **Libraries**: 
+  - WiFi
+  - WebServer
+  - Preferences
 
-## 🚀 Performance Optimizations
+## 🏗️ Architecture
 
-- **PERF**: HTTP server handles requests asynchronously
-- **PERF**: Minimal delay(10ms) in main loop prevents watchdog issues
-- **PERF**: Efficient string handling with R"()" raw string literals
+### Core Components
+1. **Configuration Manager**: Handles persistent storage and parameter management
+2. **Serial Interface**: Terminal-style configuration interface
+3. **HTTP Server**: Web-based control interface
+4. **Relay Controller**: Hardware control for gate mechanism
 
-## 🧪 Testing
+### Data Flow
+1. Configuration commands received via serial monitor
+2. Parameters validated and stored in non-volatile memory
+3. Settings applied immediately where possible
+4. Web interface reflects current configuration
+5. Relay control uses configured parameters
 
-### Manual Testing
-1. Upload code to ESP32-S3
-2. Monitor serial output for successful startup
-3. Access web interface via browser
-4. Test `/open` endpoint functionality
-5. Verify relay activation timing
+## 🔒 Security Considerations
 
-### API Testing
-```bash
-# Test gate opening
-curl -X GET http://ESP32_IP/open
+- WiFi passwords are stored in plain text (ESP32 limitations)
+- Serial connection is unencrypted
+- No authentication required for configuration changes
+- Consider network security for production deployments
 
-# Test web interface
-curl -X GET http://ESP32_IP/
+## 📝 License
 
-# Test 404 handling
-curl -X GET http://ESP32_IP/invalid
-```
+This project is open source. Feel free to modify and distribute according to your needs.
 
-## 📋 Future Enhancements
+## 🤝 Contributing
 
-- [ ] **Authentication System**: Username/password protection
-- [ ] **Multiple Gates**: Support for multiple relay outputs
-- [ ] **Scheduling**: Time-based gate operations
-- [ ] **Mobile App**: Native mobile application
-- [ ] **Logging**: Persistent operation logs
-- [ ] **OTA Updates**: Over-the-air firmware updates
-
-## ⚡ WARRIOR IMPLEMENTATION NOTES
-
-### 🏗️ Architecture Dominance
-- **Modular Design**: Separated WiFi, server, and relay functions
-- **Error Resilience**: Comprehensive error handling with fallback modes
-- **User Experience**: Beautiful web interface with responsive design
-- **API Standards**: RESTful JSON responses for professional integration
-
-### 🛡️ Security Fortress
-- **Environment Variables**: WiFi credentials easily configurable
-- **Input Validation**: Server handles malformed requests gracefully
-- **Error Sanitization**: No sensitive information in error responses
-
-### 🎯 Strong Typing & Null Safety
-- **Constants**: All configuration values properly defined
-- **Function Signatures**: Clear, typed function declarations
-- **Memory Management**: Efficient string handling without memory leaks
-
-**⚔️ GATE OPENER HTTP SERVER - MISSION ACCOMPLISHED! ⚔️** 
+Contributions are welcome! Please ensure all code follows the existing style and includes appropriate documentation. 
