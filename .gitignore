@@ -1,110 +1,34 @@
-# PlatformIO specific
+# PlatformIO
 .pio/
-.piolibdeps/
-.pioenvs/
-.piocore/
-.piopackages/
+.cpio/
+**/.pio/
 
-# Build artifacts
-build/
-*.elf
-*.bin
-*.map
-*.hex
-*.dis
-*.o
-*.a
-*.so
-*.d
+# VSCode
+.vscode/
+**/.vscode/
+**/.vscode/.browse.c_cpp.db*
+**/.vscode/c_cpp_properties.json
+**/.vscode/launch.json
+**/.vscode/ipch/
 
-# PlatformIO IDE
-.vscode/.browse.c_cpp.db*
-.vscode/c_cpp_properties.json
-.vscode/launch.json
-.vscode/ipch
-.vscode/extensions.json
-
-# Arduino IDE
-*.ino.bak
-*.ino.elf
-*.ino.eep
-*.ino.hex
-*.ino.with_bootloader.bin
-
-# ESP32 specific
-*.partitions.bin
-*.bootloader.bin
-*.app0.bin
-*.app1.bin
-*.app2.bin
-*.app3.bin
-*.app4.bin
-*.app5.bin
-*.app6.bin
-*.app7.bin
-
-# Logs and temporary files
-*.log
-*.tmp
-*.temp
-*.swp
-*.swo
-*~
-
-# OS generated files
+# OS files
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
 
-# IDE and editor files
-.vscode/settings.json
-.idea/
-*.sublime-project
-*.sublime-workspace
-.vim/
+# Build artifacts
+*.elf
+*.map
+*.bin
+*.hex
+*.uf2
 
-# Dependencies and libraries (if using local libs)
-lib_deps/
-libs/
-
-# Environment and configuration files
-.env
-.env.local
-.env.*.local
-
-# Backup files
-*.bak
-*.backup
-*.old
-
-# Documentation build
-docs/_build/
-docs/build/
-
-# Test coverage
-.coverage
-htmlcov/
-.pytest_cache/
-.tox/
-
-# Node.js (if using any web tools)
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Python (if using any Python tools)
+# Python cache
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
+*.pyc
+
+# Logs
+*.log
+
+# Local secrets (placeholder; none should be committed)
+.env
+secrets*.ini

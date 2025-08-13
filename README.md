@@ -1,11 +1,12 @@
-# Gate Opener with Serial Configuration
+# Gate Opener (ESP32) with Serial, BLE UART, and HTTP Control
 
-A comprehensive ESP32-based gate opener system with serial monitor configuration interface and HTTP web control.
+A comprehensive ESP32-based gate opener system with serial monitor configuration interface, BLE UART CLI, and HTTP web control.
 
 ## 🏆 Features
 
 - **🔧 Serial Configuration Interface**: Terminal-like menu system for easy device configuration via serial monitor
 - **🌐 HTTP Web Control**: Web interface for remote gate control
+- **📶 BLE UART CLI**: Nordic UART Service (NUS) for wireless CLI over BLE
 - **💾 Persistent Configuration**: Settings saved to ESP32's non-volatile storage
 - **📱 Configurable Parameters**: WiFi credentials, relay settings, device name, and more
 - **🧪 Built-in Testing**: Relay testing and system diagnostics
@@ -27,6 +28,12 @@ A comprehensive ESP32-based gate opener system with serial monitor configuration
 
 ```bash
 pio run --target upload
+```
+
+### Optional: Run tests
+
+```bash
+pio test
 ```
 
 ## 📱 Serial Configuration
@@ -145,7 +152,8 @@ Once WiFi is configured, the device provides a web interface at `http://[device-
 
 ### API Endpoints
 - `GET /` - Main web interface
-- `GET /open` - Trigger gate opening (returns JSON response)
+- `GET /open` - Trigger gate opening (JSON)
+- `GET /pedestrian` - Start pedestrian 3-stage sequence (JSON)
 
 ## ⚙️ Configuration Parameters
 
@@ -213,12 +221,24 @@ Use the `test` command to verify relay functionality without affecting the gate.
 
 - WiFi passwords are stored in plain text (ESP32 limitations)
 - Serial connection is unencrypted
+- BLE UART and HTTP control have no authentication; anyone on the local network or within BLE range can issue commands
 - No authentication required for configuration changes
 - Consider network security for production deployments
 
+## 📻 BLE UART CLI
+
+- Service: Nordic UART Service (NUS)
+- Characteristics:
+  - RX: `6E400002-B5A3-F393-E0A9-E50E24DCCA9E` (central → device)
+  - TX: `6E400003-B5A3-F393-E0A9-E50E24DCCA9E` (device → central)
+- Also exposes a small custom service for status/control JSON
+- Connect with any NUS-capable app (e.g., nRF Connect) and send the same CLI commands as serial
+
 ## 📝 License
 
-This project is open source. Feel free to modify and distribute according to your needs.
+Released under the 0BSD license. See `LICENSE`.
+
+You may use, copy, modify, and distribute this software for any purpose without attribution. Provided as-is, without warranty. You are solely responsible for any use and outcomes.
 
 ## 🤝 Contributing
 
